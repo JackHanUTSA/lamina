@@ -20,11 +20,15 @@ a wet lay-up tank cover — photographed as it actually is.
 
 ## Photo-guided tank-cover model
 
-`cover.html` provides an interactive orbit viewer with top, underside and three-quarter presets, photo/studio materials, and GLB/OBJ downloads. `tools/build_cover.py` reproduces the mesh with Python, NumPy and Pillow.
+`cover.html` provides an interactive orbit viewer with top, underside and three-quarter presets, and GLB/OBJ downloads. Smooth carbon is the default: one shared exterior material, uniform roughness, subtle weave relief and clearcoat. Original photo is an optional comparison mode only. `tools/build_cover.py` reproduces the mesh with Python and NumPy. Eight height-smoothing passes preserve the outer outline and filler-opening boundaries; exported OBJ includes smooth vertex normals.
+
+The crown is evaluated as one continuous smooth surface, with the traced contour used only to trim its perimeter. This avoids false radial creases caused by lofting each ray independently. The outline and filler opening remain photo-guided; crown depth remains an estimate.
+
+The viewer defaults to a neutral reference probe with mirrored white softboxes and equal left/right direct lights. Matched Left/Right camera buttons keep distance and elevation consistent. A separate captured-HDRI option allows lighting checks without changing material or exposure. Run `python -m unittest discover -s tests -v` after rebuilding to check the delivered model's surface, embedded textures, normals, topology, compatible alias and OBJ normals.
 
 The exterior silhouette and opening are manually traced from `img/tank-top.jpg`; `img/tank-under.jpg` is a qualitative reference for the open shell. It is not an AI scan or photogrammetric reconstruction. Depth, curvature, thickness, hidden details and perspective correction are estimated. Coordinate scale is normalized and **not measured**. Do not use this mesh for manufacturing, fitment or structural analysis. The source image already contains edited lighting and a brand overlay; photo mode retains those pixels and baked reflections. Studio mode is illustrative, not a measured material reconstruction.
 
-Outputs: `model/tank-cover-photo.glb`, `model/tank-cover-photo.obj`, `model/tank-cover-validation.json`. Build checks include finite coordinates, nondegenerate triangles, two-face edge incidence and consistent winding. `vendor/OrbitControls.js` and `vendor/RGBELoader.js` are Three.js r169, MIT.
+Outputs: `model/tank-cover-smooth.glb` (clean carbon finish), `model/tank-cover-photo.glb` (compatible alias of the same updated model), `model/tank-cover-photo.obj`, `model/tank-cover-validation.json`. GLB embeds only the clean CC0 carbon maps, not the marked source photograph. Build checks include finite coordinates, nondegenerate triangles, two-face edge incidence and consistent winding. `vendor/OrbitControls.js` and `vendor/RGBELoader.js` are Three.js r169, MIT.
 
 ## Deploy
 
