@@ -1,7 +1,7 @@
 """Regression checks for the delivered GLB, not just the browser override.
 Run after tools/build_cover.py: python -m unittest discover -s tests -v
 """
-import json, struct, unittest
+import json, struct, unittest, hashlib
 from pathlib import Path
 import numpy as np
 
@@ -31,9 +31,9 @@ class CoverAssetTests(unittest.TestCase):
         m=self.g['materials'][0]
         self.assertEqual(m['name'],'Uniform smooth carbon exterior')
         self.assertNotIn('metallicRoughnessTexture',m['pbrMetallicRoughness'])
-        self.assertEqual(m['pbrMetallicRoughness']['roughnessFactor'],.32)
-        self.assertLessEqual(m['normalTexture']['scale'],.1)
-        self.assertEqual(m['extensions']['KHR_materials_clearcoat']['clearcoatFactor'],1)
+        self.assertEqual(m['pbrMetallicRoughness']['roughnessFactor'],.48)
+        self.assertNotIn('normalTexture',m)
+        self.assertEqual(m['extensions']['KHR_materials_clearcoat']['clearcoatFactor'],.30)
 
     def test_no_marked_photo_in_export(self):
         for image,source in zip(self.g['images'],['cf-color.jpg','cf-normal.jpg']):
@@ -56,6 +56,22 @@ class CoverAssetTests(unittest.TestCase):
         _,inverse,counts=np.unique(np.sort(edges,axis=1),axis=0,return_inverse=True,return_counts=True)
         self.assertTrue((counts==2).all())
         self.assertTrue((np.bincount(inverse,weights=np.where(edges[:,0]<edges[:,1],1,-1))==0).all())
+
+    def test_original_shape_is_preserved(self):
+        # Fingerprints taken from the first delivered model (897def4).
+        expected={
+            'POSITION':'0f0682607afb9aac5f272b45d97fe3a6bebccd1f535d3c61553edddfc895aabb',
+            'NORMAL':'429dd6a7dd8e9b41d21f21a683dfe721ab97e6a25adbb24bf6f58f875f572a94',
+            'TEXCOORD_0':'1c8732d0d17e6c50f5a800e7757c1df04533893fd34980ca4aab6456a74de2c1',
+            'indices_0':'6898b01cdfd7305eb16da07edb8a99519627acb6c470c3b00594fe956ec273e9',
+            'indices_1':'88687656c2ccf821e83b479970cf05f8db5ce87a7aff9d7e66543b12ac54c681',
+            'indices_2':'c5c1c24ef5db30110f9359a6e50cea1a65d75ef88dada99090b48f0087310eab',
+            'indices_3':'67cc42e9ac271ea600ab89b66c7259cfda38506d20e9ea9593b5f1dae38bc0cb'}
+        primitives=self.g['meshes'][0]['primitives']
+        attrs=list(primitives[0]['attributes'].items())
+        attrs += [('indices_'+str(i),p['indices']) for i,p in enumerate(primitives)]
+        for name,index in attrs:
+            self.assertEqual(hashlib.sha256(self.array(index).tobytes()).hexdigest(),expected[name],name)
 
     def test_legacy_link_and_scale_warning(self):
         self.assertEqual(self.raw,(ROOT/'model/tank-cover-photo.glb').read_bytes())

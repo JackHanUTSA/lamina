@@ -48,25 +48,16 @@ for j in range(R+1):
         ang=2*math.pi*i/N; d=np.array([math.cos(ang),math.sin(ang)])
         inner=C+np.array([RX*d[0],RY*d[1]])
         p=inner*(1-v)+outer_hit(d)*v
-        px,py=p
-        # Evaluate a continuous global crown field instead of a per-ray loft.
-        # Ray distance inherited the traced contour's small notches and created
-        # radial creases. Here that contour only trims a globally smooth shell.
-        # This inferred curvature is NOT a measured reconstruction.
-        x=(px-295)/781; z=(py-412)/781
-        crown=.235*math.exp(-(x/.30)**4-((z+.10)/.65)**4)
-        tail=np.clip((z-.20)/.30,0,1)
-        crown*=1-(tail*tail*(3-2*tail))
-        positions.append([x,crown,z])
+        px,py=p; left,right=span(py)
+        q=np.clip((px-(left+right)/2)/max(1,(right-left)/2),-1,1)
+        t=np.clip((py-22)/781,0,1)
+        # Preserve the first approved version's inferred geometry exactly.
+        crown=.245*max(0,1-q*q)**.72*max(0,math.sin(math.pi*t))**.38
+        crown*=1-.65*max(0,(t-.84)/.16)
+        crown-=.010*math.exp(-(v/.10)**2)
+        positions.append([(px-295)/781,crown,(py-412)/781])
         uvs.append([px/591,py/855])
 positions=np.array(positions,np.float32); uvs=np.array(uvs,np.float32)
-# Polish small crown-height ripples without moving the photo-traced outline or
-# filler opening. Only inferred height changes; lateral coordinates stay fixed.
-grid=positions.reshape(R+1,N,3)
-for _ in range(8):
-    h=grid[:,:,1].copy()
-    averaged=(np.roll(h[1:-1],1,axis=1)+np.roll(h[1:-1],-1,axis=1)+h[:-2]+h[2:])/4
-    grid[1:-1,:,1]=.65*h[1:-1]+.35*averaged
 faces=[]
 for j in range(R):
     for i in range(N):
@@ -139,7 +130,7 @@ for filename in ['cf-color.jpg','cf-normal.jpg']:
     imageviews.append(blob((ROOT/'img'/filename).read_bytes()))
 transform={'KHR_texture_transform':{'scale':[18,24]}}
 materials=[
- {'name':'Uniform smooth carbon exterior','pbrMetallicRoughness':{'baseColorTexture':{'index':0,'extensions':transform},'metallicFactor':.08,'roughnessFactor':.32},'normalTexture':{'index':1,'scale':.08,'extensions':transform},'extensions':{'KHR_materials_clearcoat':{'clearcoatFactor':1,'clearcoatRoughnessFactor':.16}},'doubleSided':False},
+ {'name':'Uniform smooth carbon exterior','pbrMetallicRoughness':{'baseColorTexture':{'index':0,'extensions':transform},'metallicFactor':.04,'roughnessFactor':.48},'extensions':{'KHR_materials_clearcoat':{'clearcoatFactor':.30,'clearcoatRoughnessFactor':.15}},'doubleSided':False},
  {'name':'Estimated inner backing','pbrMetallicRoughness':{'baseColorFactor':[.026,.023,.018,1],'metallicFactor':0,'roughnessFactor':.87}},
  {'name':'Illustrative reinforced edge','pbrMetallicRoughness':{'baseColorFactor':[.16,.12,.045,1],'metallicFactor':0,'roughnessFactor':.84}},
  {'name':'Thin shell cut edge','pbrMetallicRoughness':{'baseColorFactor':[.018,.019,.021,1],'metallicFactor':0,'roughnessFactor':.72},'doubleSided':True}
