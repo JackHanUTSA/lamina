@@ -36,11 +36,25 @@ class CoverAssetTests(unittest.TestCase):
         self.assertEqual(m['extensions']['KHR_materials_clearcoat']['clearcoatFactor'],.30)
 
     def test_no_marked_photo_in_export(self):
-        for image,source in zip(self.g['images'],['cf-color.jpg','cf-normal.jpg']):
+        for image,source in zip(self.g['images'],['cover-carbon-logo.jpg','cf-normal.jpg']):
             view=self.g['bufferViews'][image['bufferView']]
             data=self.binary[view['byteOffset']:view['byteOffset']+view['byteLength']]
             self.assertEqual(data,(ROOT/'img'/source).read_bytes())
         self.assertEqual(len(self.g['images']),2)
+
+    def test_logo_is_present_without_repeating(self):
+        from PIL import Image
+        im=np.asarray(Image.open(ROOT/'img/cover-carbon-logo.jpg').convert('RGB'))
+        with Image.open(ROOT/'img/tank-top.jpg') as ref:rw,rh=ref.size
+        h,w=im.shape[:2]
+        x0=round(286/rw*w)-3;y0=round(980/rh*h)-3
+        x1=round((286+343)/rw*w)+3;y1=round((980+44)/rh*h)+3
+        bright=im.min(axis=2)>180
+        self.assertGreater(int(bright[y0:y1,x0:x1].sum()),500)
+        bright[y0:y1,x0:x1]=False
+        self.assertEqual(int(bright.sum()),0)
+        tex=self.g['materials'][0]['pbrMetallicRoughness']['baseColorTexture']
+        self.assertNotIn('extensions',tex)  # no tiling transform repeating the logo
 
     def test_smooth_unit_normals_and_finite_vertices(self):
         attrs=self.g['meshes'][0]['primitives'][0]['attributes']

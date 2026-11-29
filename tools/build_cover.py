@@ -7,6 +7,7 @@ there is no measured real-world scale. Do not use this mesh for fitting/tooling.
 from pathlib import Path
 import json, struct, math
 import numpy as np
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 # Clockwise silhouette traced from the supplied top-view photo, not a donor tank.
@@ -123,19 +124,31 @@ meshprims=[]
 for idx,tri in enumerate(primitives):
     ia=accessor(tri.reshape(-1).astype('<u4'),'SCALAR',5125,34963)
     meshprims.append({'attributes':{'POSITION':posacc,'NORMAL':normacc,'TEXCOORD_0':uvacc},'indices':ia,'material':idx})
-# Use the same clean, repeating weave everywhere instead of baking the source
-# photo's marks, brand overlay and asymmetric reflections into the material.
+# Full-cover albedo: clean carbon, with the existing transparent LAMINA lockup
+# restored ONCE at its original photograph coordinates. Only color is changed;
+# no sticker geometry, vertex movement, baked shadows or unverified part code.
+W=2048; H=round(W*855/591)
+albedo=Image.new('RGB',(W,H))
+tile=Image.open(ROOT/'img/cf-color.jpg').convert('RGB').resize((round(W/18),round(H/24)),Image.Resampling.LANCZOS)
+for y in range(0,H,tile.height):
+    for x in range(0,W,tile.width):albedo.paste(tile,(x,y))
+logo=Image.open(ROOT/'brand/assets/lockup-wordmark.png').convert('RGBA')
+logo=logo.crop(logo.getbbox())
+with Image.open(ROOT/'img/tank-top.jpg') as reference:rw,rh=reference.size
+# Original logo occupied approximately x=286..629, y=980..1024 in that photo.
+logo=logo.resize((round(343/rw*W),round(44/rh*H)),Image.Resampling.LANCZOS)
+albedo.paste(logo,(round(286/rw*W),round(980/rh*H)),logo)
+albedo.save(ROOT/'img/cover-carbon-logo.jpg',quality=93,optimize=True)
 imageviews=[]
-for filename in ['cf-color.jpg','cf-normal.jpg']:
+for filename in ['cover-carbon-logo.jpg','cf-normal.jpg']:
     imageviews.append(blob((ROOT/'img'/filename).read_bytes()))
-transform={'KHR_texture_transform':{'scale':[18,24]}}
 materials=[
- {'name':'Uniform smooth carbon exterior','pbrMetallicRoughness':{'baseColorTexture':{'index':0,'extensions':transform},'metallicFactor':.04,'roughnessFactor':.48},'extensions':{'KHR_materials_clearcoat':{'clearcoatFactor':.30,'clearcoatRoughnessFactor':.15}},'doubleSided':False},
+ {'name':'Uniform smooth carbon exterior','pbrMetallicRoughness':{'baseColorTexture':{'index':0},'metallicFactor':.04,'roughnessFactor':.48},'extensions':{'KHR_materials_clearcoat':{'clearcoatFactor':.30,'clearcoatRoughnessFactor':.15}},'doubleSided':False},
  {'name':'Estimated inner backing','pbrMetallicRoughness':{'baseColorFactor':[.026,.023,.018,1],'metallicFactor':0,'roughnessFactor':.87}},
  {'name':'Illustrative reinforced edge','pbrMetallicRoughness':{'baseColorFactor':[.16,.12,.045,1],'metallicFactor':0,'roughnessFactor':.84}},
  {'name':'Thin shell cut edge','pbrMetallicRoughness':{'baseColorFactor':[.018,.019,.021,1],'metallicFactor':0,'roughnessFactor':.72},'doubleSided':True}
 ]
-gltf={'asset':{'version':'2.0','generator':'LAMINA photo-guided shell builder','copyright':'LAMINA photo-guided geometry; ambientCG Fabric004 CC0 surface'},'extensionsUsed':['KHR_materials_clearcoat','KHR_texture_transform'],'scene':0,'scenes':[{'nodes':[0]}],'nodes':[{'name':'Tank_cover_photo_guided_approximation','mesh':0}],'meshes':[{'name':'Open tank cover shell with through-cut filler opening','primitives':meshprims}],'buffers':[{'byteLength':len(binbuf)}],'bufferViews':views,'accessors':accessors,'images':[{'bufferView':v,'mimeType':'image/jpeg'} for v in imageviews],'samplers':[{'magFilter':9729,'minFilter':9987,'wrapS':10497,'wrapT':10497}],'textures':[{'source':i,'sampler':0} for i in range(2)],'materials':materials,'extras':{'method':'Manually traced silhouette and filler opening from top photo; underside photograph used as qualitative shell reference. No photogrammetry or measured reconstruction.','scale':'UNMEASURED. Normalized visualization units, not physical dimensions.','finish':'Unified illustrative carbon, not source-photo albedo','estimated':['depth','curvature','thickness','backing appearance','foreshortening'],'notFor':['manufacturing','fitment','structural analysis']}}
+gltf={'asset':{'version':'2.0','generator':'LAMINA photo-guided shell builder','copyright':'LAMINA photo-guided geometry; ambientCG Fabric004 CC0 surface'},'extensionsUsed':['KHR_materials_clearcoat'],'scene':0,'scenes':[{'nodes':[0]}],'nodes':[{'name':'Tank_cover_photo_guided_approximation','mesh':0}],'meshes':[{'name':'Open tank cover shell with through-cut filler opening','primitives':meshprims}],'buffers':[{'byteLength':len(binbuf)}],'bufferViews':views,'accessors':accessors,'images':[{'bufferView':v,'mimeType':'image/jpeg'} for v in imageviews],'samplers':[{'magFilter':9729,'minFilter':9987,'wrapS':33071,'wrapT':33071}],'textures':[{'source':i,'sampler':0} for i in range(2)],'materials':materials,'extras':{'method':'Manually traced silhouette and filler opening from top photo; underside photograph used as qualitative shell reference. No photogrammetry or measured reconstruction.','scale':'UNMEASURED. Normalized visualization units, not physical dimensions.','finish':'Unified illustrative carbon with restored LAMINA lockup; not source-photo albedo','estimated':['depth','curvature','thickness','backing appearance','foreshortening'],'notFor':['manufacturing','fitment','structural analysis']}}
 js=json.dumps(gltf,separators=(',',':')).encode();js+=b' '*((-len(js))%4)
 binbuf+=b'\0'*((-len(binbuf))%4)
 data=struct.pack('<4sII',b'glTF',2,12+8+len(js)+8+len(binbuf))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(binbuf),b'BIN\0')+binbuf

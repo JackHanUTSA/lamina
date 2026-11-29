@@ -52,7 +52,7 @@ function boot(){
   photoMaterial.name='Original photo comparison';
   document.querySelectorAll('[name=surface]').forEach(r=>r.addEventListener('change',()=>{if(!exterior)return;exterior.material=r.value==='photo'?photoMaterial:studioMaterial;render();}));
   new RGBELoader().load('env/studio_1k.hdr',hdr=>{const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromEquirectangular(hdr).texture;pm.dispose();hdr.dispose();render();},undefined,()=>{});
-  new GLTFLoader().load('model/tank-cover-photo.glb',gltf=>{
+  new GLTFLoader().load('model/tank-cover-photo.glb?v=logo-1',gltf=>{
     model=gltf.scene;scene.add(model);
     model.traverse(o=>{if(o.isMesh&&o.material.name==='Uniform smooth carbon exterior'){exterior=o;studioMaterial=o.material;studioMaterial.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());}});
     if(exterior)exterior.material=document.querySelector('[name=surface]:checked').value==='photo'?photoMaterial:studioMaterial;
