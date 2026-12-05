@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-05T04:31:05.057542+00:00",
+  "author": "Hermes Agent (Nous Research), inventory only",
+  "scope": "Rasters referenced by current index.html and preserved cover.html routes, runtime scripts, exact source JPEGs embedded in loaded cover GLBs, Radiance HDR environment, and material-referenced PNGs embedded in the donor bike. Not an all-assets/cache dump.",
+  "method": "SHA-256 computed from unchanged on-disk bytes; dimensions read with Pillow; embedded GLB raster bytes independently matched by SHA-256. Origins are documented project context, not reconstructed prompt history.",
+  "licenseNotice": "This manifest makes no new rights grant and is not an official ownership or authenticity certification. Third-party license names are carried from existing source notices.",
+  "assets": [
+    {
+      "path": "img/tank-top.jpg",
+      "sha256": "a8b34316b1fc87c9c2bf809b876fc50084cdc51f550cb0fb1f8c570b526975d3",
+      "bytes": 189872,
+      "width": 980,
+      "height": 1417,
+      "format": "JPEG",
+      "originCategory": "user-photo / prior-project-edited-asset",
+      "description": "Actual shell exterior photograph retained from user work; source already includes edited lighting, proposed branding and code.",
+      "originEvidence": "User-provided real-part photography; editing tool and prompt history not recorded.",
+      "usedBy": [
+        "index.html product evidence and social preview",
+        "cover.html source and fallback",
+        "cover.js original-photo comparison"
+      ],
+      "rights": "User/project provenance; no third-party stock license asserted.",
+      "promptHistory": null
+    },
+    {
+      "path": "img/tank-under.jpg",
+      "sha256": "f4732cbde6b609a5e6b11ebfc4063dbfe92965a61db87c4e84e40e458ba4e027",
+      "bytes": 270268,
+      "width": 940,
+      "height": 1512,
+      "format": "JPEG",
+      "originCategory": "user-photo",
+      "description": "Actual underside photograph retained from user work.",
+      "originEvidence": "User-provided real-part photography; original capture metadata not established here.",
+      "usedBy": [
+        "index.html construction evidence",
+        "cover.html source reference"
+      ],
+      "rights": "User/project provenance; no new license asserted.",
+      "promptHistory": null
+    },
+    {
+      "path": "img/tank-cover-3d-preview.jpg",
+      "sha256": "b5f07f6e8fb7153b6d34d097414f3502a91fe1c277e6fc35a6e05723bb711033",
+      "bytes": 20014,
+      "width": 702,
+      "height": 480,
+      "format": "JPEG",
+      "originCategory": "prior-project-generated-asset",
+      "description": "Existing raster preview of the photo-guided cover visualization; retained fallback, not the new runtime hero.",
+      "originEvidence": "Prior project visualization asset. Exact render command and prompt history not recorded.",
+      "usedBy": [
+        "index.html product fallback"
+      ],
+      "rights": "Prior project asset; no new license asserted.",
+      "promptHistory": null
+    },
+    {
+      "path": "img/lamina-poster.jpg",
+      "sha256": "e6808d2376a48a03f983a1f6b6b56d706c236d284c87bf5eccf7dbdf8af16906",
+      "bytes": 35810,
+      "width": 1080,
+      "height": 1350,
+      "format": "JPEG",
+      "originCategory": "prior-project-generated-asset",
+      "description": "Existing film poster associated with the real-shell photo film.",
+      "originEvidence": "Prior project photo-derived asset. Exact creation command and prompt history not recorded.",
+      "usedBy": [
+        "index.html video poster"
+      ],
+      "rights": "Prior project asset based on user photographs; no new license asserted.",
+      "promptHistory": null
+    },
+    {
+      "path": "img/favicon-32.png",
+      "sha256": "3998aa3f3012c7b4bbbb04d0c831be2c134efcca6f80bb0d940737a054128767",
+      "bytes": 1013,
+      "width": 32,
+      "height": 32,
+      "format": "PNG",
+      "originCategory": "prior-project-generated-asset",
+      "description": "Existing LAMINA identity raster.",
+      "originEvidence": "Prior project identity asset. Exact export command and prompt history not recorded.",
+      "usedBy": [
+        "index.html favicon"
+      ],
+      "rights": "Prior project identity asset; no new license asserted.",
+      "promptHistory": null
+    },
+    {
+      "path": "img/cf-color.jpg",
+      "sha256": "7d37ca231861d578cdf78567e6bfee5b344cd564032f8ebc7b8f0a66c9ff37bb",
+      "bytes": 16728,
+      "width": 512,
+      "height": 512,
+      "format": "JPEG",
+      "originCategory": "prior-project-third-party-asset",
+      "description": "Carbon fabric color map.",
+      "originEvidence": "ambientCG Fabric004, as attributed in README.md and bike.js; retained scanned source, not claimed AI-generated.",
+      "usedBy": [
+        "bike.js carbon material",
+        "tools/build_cover.py source for embedded cover albedo"
+      ],
+      "rights": "CC0, per existing README attribution.",
+      "promptHistory": null
+    },
+    {
+      "path": "img/cf-normal.jpg",
+      "sha256": "9279f0b6be6bf83c366c2986c4114ca02c09a70ec19cf96b8397756b3ce44d0b",
+      "bytes": 41496,
+      "width": 512,
+      "height": 512,
+      "format": "JPEG",
+      "originCategory": "prior-project-third-party-asset",
+      "description": "Carbon fabric normal map.",
+      "originEvidence": "ambientCG Fabric004, as attributed in README.md and bike.js.",
+      "usedBy": [
+        "bike.js carbon material",
+        "embedded in loaded cover GLBs"
+      ],
+      "rights": "CC0, per existing README attribution.",
+      "promptHistory": null
+    },
+    {
+      "path": "img/cf-rough.jpg",
+      "sha256": "c7dee88e812825b4bf0562ef7982fd38613aca6321d469d622db981c03f66a09",
+      "bytes": 40409,
+      "width": 512,
+      "height": 512,
+      "format": "JPEG",
+      "originCategory": "prior-project-third-party-asset",
+      "description": "Carbon fabric roughness map.",
+      "originEvidence": "ambientCG Fabric004, as attributed in README.md and bike.js.",
+      "usedBy": [
+        "bike.js carbon material"
+      ],
+      "rights": "CC0, per existing README attribution.",
+      "promptHistory": null
+    },
+    {
+      "path": "img/cover-carbon-logo.jpg",
+      "sha256": "82115b60be83b8b09962a84a5b823ed8b2c997026c2dba2bb900e3b167c03703",
+      "bytes": 1284484,
+      "width": 2048,
+      "height": 2963,
+      "format": "JPEG",
+      "originCategory": "prior-project-generated-asset",
+      "description": "Existing tiled carbon albedo with one LAMINA lockup composited at photo-guided UV placement.",
+      "originEvidence": "tools/build_cover.py documents derivation from img/cf-color.jpg and brand/assets/lockup-wordmark.png, using img/tank-top.jpg placement reference. Not a new image-generation run.",
+      "usedBy": [
+        "embedded in model/tank-cover-smooth.glb",
+        "embedded in model/tank-cover-photo.glb"
+      ],
+      "rights": "CC0 fabric input plus project identity artwork; no new license grant for composite.",
+      "promptHistory": null
+    },
+    {
+      "path": "env/studio_1k.hdr",
+      "sha256": "95d36db188b90eabfd103c4cb4ca628c465befd14bb3544c992021e8a9acc9cd",
+      "bytes": 1597273,
+      "width": 1024,
+      "height": 512,
+      "format": "Radiance HDR",
+      "originCategory": "prior-project-third-party-asset",
+      "description": "Existing captured environment light probe used by both retained runtime studies.",
+      "originEvidence": "Poly Haven photo_studio_01, per README.md and bike.js.",
+      "usedBy": [
+        "bike.js environment",
+        "cover.js environment"
+      ],
+      "rights": "CC0, per existing README attribution.",
+      "promptHistory": null
+    }
+  ],
+  "embeddedRasterVerification": [
+    {
+      "model": "model/tank-cover-smooth.glb",
+      "imageIndex": 0,
+      "sha256": "82115b60be83b8b09962a84a5b823ed8b2c997026c2dba2bb900e3b167c03703",
+      "matchesRasterPath": "img/cover-carbon-logo.jpg"
+    },
+    {
+      "model": "model/tank-cover-smooth.glb",
+      "imageIndex": 1,
+      "sha256": "9279f0b6be6bf83c366c2986c4114ca02c09a70ec19cf96b8397756b3ce44d0b",
+      "matchesRasterPath": "img/cf-normal.jpg"
+    },
+    {
+      "model": "model/tank-cover-photo.glb",
+      "imageIndex": 0,
+      "sha256": "82115b60be83b8b09962a84a5b823ed8b2c997026c2dba2bb900e3b167c03703",
+      "matchesRasterPath": "img/cover-carbon-logo.jpg"
+    },
+    {
+      "model": "model/tank-cover-photo.glb",
+      "imageIndex": 1,
+      "sha256": "9279f0b6be6bf83c366c2986c4114ca02c09a70ec19cf96b8397756b3ce44d0b",
+      "matchesRasterPath": "img/cf-normal.jpg"
+    }
+  ],
+  "excludedUnused": [
+    "img/twill.png (legacy hero/CTA selectors are not used by current routes)",
+    "img/tex-speedlines.png (motion.css is not loaded by current routes)",
+    "img/mark-180.png (not referenced by current routes)",
+    "brand raster exports not independently loaded by current routes; source lockup is noted only as a composite input"
+  ],
+  "notRasters": [
+    "img/mark.svg and inline SVG material schematic",
+    "Existing film files (MP4/WebM)",
+    "GLB mesh geometry (embedded JPEGs accounted separately)"
+  ],
+  "newImageGeneration": "None. The rebuilt hero renders the existing GLB through Three.js. No image binary was changed by documentation.",
+  "embeddedDonorRasters": [
+    {
+      "container": "model/sportbike.glb",
+      "containerSha256": "91475d2df8a5c13dca8c50600f22fe0f6c92236a7157a3d5548f1b4923f64b64",
+      "imageIndex": 0,
+      "name": "black_iron_motorcycle_2k",
+      "sha256": "d318402747c036331d5d2ec3cf0f68db840cb0e918f7630b973b8474761ffde6",
+      "bytes": 256518,
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG",
+      "originCategory": "prior-project-third-party-asset",
+      "originEvidence": "Existing donor model embedded image; material and mesh references verified from GLB JSON. Original author/source URL not recorded in README; no author or prompt history invented.",
+      "usedBy": [
+        "bike.js donor materials"
+      ],
+      "rights": "Donor model recorded as CC0/public domain in README.md; carried forward, not independently certified.",
+      "promptHistory": null
+    },
+    {
+      "container": "model/sportbike.glb",
+      "containerSha256": "91475d2df8a5c13dca8c50600f22fe0f6c92236a7157a3d5548f1b4923f64b64",
+      "imageIndex": 1,
+      "name": "polished_steel_motorcycle_2k",
+      "sha256": "37ba21a5ca35de279802242ea9b690e544cf86047e5965ba2571f10bc3021b31",
+      "bytes": 254386,
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG",
+      "originCategory": "prior-project-third-party-asset",
+      "originEvidence": "Existing donor model embedded image; material and mesh references verified from GLB JSON. Original author/source URL not recorded in README; no author or prompt history invented.",
+      "usedBy": [
+        "bike.js donor materials"
+      ],
+      "rights": "Donor model recorded as CC0/public domain in README.md; carried forward, not independently certified.",
+      "promptHistory": null
+    },
+    {
+      "container": "model/sportbike.glb",
+      "containerSha256": "91475d2df8a5c13dca8c50600f22fe0f6c92236a7157a3d5548f1b4923f64b64",
+      "imageIndex": 2,
+      "name": "aluminium_motorcycle_2k",
+      "sha256": "fd844bf4662d78bb132ddc3dcf2862f7c48acd9996b2d632040feb4f6a08b97e",
+      "bytes": 179591,
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG",
+      "originCategory": "prior-project-third-party-asset",
+      "originEvidence": "Existing donor model embedded image; material and mesh references verified from GLB JSON. Original author/source URL not recorded in README; no author or prompt history invented.",
+      "usedBy": [
+        "bike.js donor materials"
+      ],
+      "rights": "Donor model recorded as CC0/public domain in README.md; carried forward, not independently certified.",
+      "promptHistory": null
+    },
+    {
+      "container": "model/sportbike.glb",
+      "containerSha256": "91475d2df8a5c13dca8c50600f22fe0f6c92236a7157a3d5548f1b4923f64b64",
+      "imageIndex": 3,
+      "name": "leather_black_motorcycle_2k",
+      "sha256": "dd5a3f3ee61caa68db1b8c56592500a7c21363c3a1af78a6b8d7a067b0226bda",
+      "bytes": 1367075,
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG",
+      "originCategory": "prior-project-third-party-asset",
+      "originEvidence": "Existing donor model embedded image; material and mesh references verified from GLB JSON. Original author/source URL not recorded in README; no author or prompt history invented.",
+      "usedBy": [
+        "bike.js donor materials"
+      ],
+      "rights": "Donor model recorded as CC0/public domain in README.md; carried forward, not independently certified.",
+      "promptHistory": null
+    },
+    {
+      "container": "model/sportbike.glb",
+      "containerSha256": "91475d2df8a5c13dca8c50600f22fe0f6c92236a7157a3d5548f1b4923f64b64",
+      "imageIndex": 4,
+      "name": "tyre_rubber_motorcycle_2k",
+      "sha256": "302da556e88600e398f7b2e69de3fe34fe90aa860ba1e70ec5739c853147651a",
+      "bytes": 816138,
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG",
+      "originCategory": "prior-project-third-party-asset",
+      "originEvidence": "Existing donor model embedded image; material and mesh references verified from GLB JSON. Original author/source URL not recorded in README; no author or prompt history invented.",
+      "usedBy": [
+        "bike.js donor materials"
+      ],
+      "rights": "Donor model recorded as CC0/public domain in README.md; carried forward, not independently certified.",
+      "promptHistory": null
+    },
+    {
+      "container": "model/sportbike.glb",
+      "containerSha256": "91475d2df8a5c13dca8c50600f22fe0f6c92236a7157a3d5548f1b4923f64b64",
+      "imageIndex": 5,
+      "name": "glass_motorcycle_2k",
+      "sha256": "8161cfc07ecff3d81690e0b9290ac3e1e07fe388e33f96c511414119dc77f0cd",
+      "bytes": 16915,
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG",
+      "originCategory": "prior-project-third-party-asset",
+      "originEvidence": "Existing donor model embedded image; material and mesh references verified from GLB JSON. Original author/source URL not recorded in README; no author or prompt history invented.",
+      "usedBy": [
+        "bike.js donor materials"
+      ],
+      "rights": "Donor model recorded as CC0/public domain in README.md; carried forward, not independently certified.",
+      "promptHistory": null
+    },
+    {
+      "container": "model/sportbike.glb",
+      "containerSha256": "91475d2df8a5c13dca8c50600f22fe0f6c92236a7157a3d5548f1b4923f64b64",
+      "imageIndex": 6,
+      "name": "red_paint_motorcycle_2k",
+      "sha256": "136d7bfeb93b64405c424e8c5068b1404992e97d8fa4056a2091432b77965e39",
+      "bytes": 187413,
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG",
+      "originCategory": "prior-project-third-party-asset",
+      "originEvidence": "Existing donor model embedded image; material and mesh references verified from GLB JSON. Original author/source URL not recorded in README; no author or prompt history invented.",
+      "usedBy": [
+        "bike.js donor materials"
+      ],
+      "rights": "Donor model recorded as CC0/public domain in README.md; carried forward, not independently certified.",
+      "promptHistory": null
+    },
+    {
+      "container": "model/sportbike.glb",
+      "containerSha256": "91475d2df8a5c13dca8c50600f22fe0f6c92236a7157a3d5548f1b4923f64b64",
+      "imageIndex": 7,
+      "name": "lamp_amber_motorcycle_2k",
+      "sha256": "b08a4b0126f248f03f9f73dec1a433b12c2ded43d18a2960cfdbba6aa69f3cc8",
+      "bytes": 16917,
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG",
+      "originCategory": "prior-project-third-party-asset",
+      "originEvidence": "Existing donor model embedded image; material and mesh references verified from GLB JSON. Original author/source URL not recorded in README; no author or prompt history invented.",
+      "usedBy": [
+        "bike.js donor materials"
+      ],
+      "rights": "Donor model recorded as CC0/public domain in README.md; carried forward, not independently certified.",
+      "promptHistory": null
+    },
+    {
+      "container": "model/sportbike.glb",
+      "containerSha256": "91475d2df8a5c13dca8c50600f22fe0f6c92236a7157a3d5548f1b4923f64b64",
+      "imageIndex": 8,
+      "name": "brass_motorcycle_2k",
+      "sha256": "a64f20e32da233823aa5841dc73b26bed5210ebe38a50fb034a078a8931b4424",
+      "bytes": 253553,
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG",
+      "originCategory": "prior-project-third-party-asset",
+      "originEvidence": "Existing donor model embedded image; material and mesh references verified from GLB JSON. Original author/source URL not recorded in README; no author or prompt history invented.",
+      "usedBy": [
+        "bike.js donor materials"
+      ],
+      "rights": "Donor model recorded as CC0/public domain in README.md; carried forward, not independently certified.",
+      "promptHistory": null
+    },
+    {
+      "container": "model/sportbike.glb",
+      "containerSha256": "91475d2df8a5c13dca8c50600f22fe0f6c92236a7157a3d5548f1b4923f64b64",
+      "imageIndex": 9,
+      "name": "lamp_clear_motorcycle_2k",
+      "sha256": "10543fbedfe8c20e1a6b61b0586396c7eda53247f9f06c42036e2fca62abfe39",
+      "bytes": 16915,
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG",
+      "originCategory": "prior-project-third-party-asset",
+      "originEvidence": "Existing donor model embedded image; material and mesh references verified from GLB JSON. Original author/source URL not recorded in README; no author or prompt history invented.",
+      "usedBy": [
+        "bike.js donor materials"
+      ],
+      "rights": "Donor model recorded as CC0/public domain in README.md; carried forward, not independently certified.",
+      "promptHistory": null
+    },
+    {
+      "container": "model/sportbike.glb",
+      "containerSha256": "91475d2df8a5c13dca8c50600f22fe0f6c92236a7157a3d5548f1b4923f64b64",
+      "imageIndex": 10,
+      "name": "white_paint_motorcycle_2k",
+      "sha256": "2d6a5a60d241cd8e95f8a5d2e0577c5aba5c72a299d0add462303cb74191dee0",
+      "bytes": 185605,
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG",
+      "originCategory": "prior-project-third-party-asset",
+      "originEvidence": "Existing donor model embedded image; material and mesh references verified from GLB JSON. Original author/source URL not recorded in README; no author or prompt history invented.",
+      "usedBy": [
+        "bike.js donor materials"
+      ],
+      "rights": "Donor model recorded as CC0/public domain in README.md; carried forward, not independently certified.",
+      "promptHistory": null
+    },
+    {
+      "container": "model/sportbike.glb",
+      "containerSha256": "91475d2df8a5c13dca8c50600f22fe0f6c92236a7157a3d5548f1b4923f64b64",
+      "imageIndex": 11,
+      "name": "lamp_red_motorcycle_2k",
+      "sha256": "b2fa88c6fac650a5935dcac52b015b15642ad17837445799c4908f41a7edfc0b",
+      "bytes": 16918,
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG",
+      "originCategory": "prior-project-third-party-asset",
+      "originEvidence": "Existing donor model embedded image; material and mesh references verified from GLB JSON. Original author/source URL not recorded in README; no author or prompt history invented.",
+      "usedBy": [
+        "bike.js donor materials"
+      ],
+      "rights": "Donor model recorded as CC0/public domain in README.md; carried forward, not independently certified.",
+      "promptHistory": null
+    }
+  ]
+}

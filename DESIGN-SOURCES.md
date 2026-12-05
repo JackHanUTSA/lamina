@@ -1,0 +1,18 @@
+# Design-source and integration record
+
+This LAMINA rebuild uses an original static implementation and the existing Three.js assets. The following reviewed sources informed its design and QA. No source installer, hook, bulk marketplace scrape, paid generator or automatic publishing command was run.
+
+- **Unslop**, Damir Sokolovsky (@heydamir), https://github.com/heydamir/unslop at `8091f22aaf303843caf45528541f746b4767e3de`. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Used as adapted guidance: product-led hierarchy, quiet chrome, consistent spacing and honest copy. LAMINA's palette, typography and implementation are project-specific adaptations. No endorsement implied. License copy: `licenses/design-guidance/unslop-CC-BY-4.0.txt`.
+- **Hairline**, Lucas Marques, https://github.com/lucasmarkes/hairline at `034f4bf9902c6adcf3cf39d82f85e6010cb4e094`, MIT. Readable silhouette, subdued internal lines and a single explanatory object informed the original material-layer schematic. This site does not import the Hairline runtime or imply its diagram is a measured section.
+- **Hallmark**, https://github.com/Nutlope/hallmark at `04977e15f3dfd6ee4b74c887dac3eb52665d6c92`, MIT. Token-based styling, real assets, visible focus, fold checks and no fictional metrics. Brand commitments take precedence over a theme deal. The screenshot owner was re-read at enlarged scale; Nutlope is the actual source, not the initial Nutope transcription.
+- **Astryx**, https://github.com/meta/astryx at `0388b6c76b534e041f02122e936d6deedf3d9a46`, MIT. Consistent state and motion tokens, reduced-motion behavior and retaining an existing non-Astryx stack. React/StyleX packages and initialization hooks were not added to this static site.
+- **21st**, https://21st.dev/community/components and the official public skills manifest at https://21st.dev/skills/manifest.json. Integration source https://github.com/21st-dev/magic-mcp at `6b5299e8a83ceffa73d4fc4e148905bb3eeeeb55` is ISC; the nine downloaded hosted skills declare MIT and were checked against the publisher's SHA-256 hashes. Project-aware reuse, responsive behavior and actual interaction-state review were used as guidance. No authenticated MCP, metered generation or marketplace component/media was used. Marketplace asset rights are separate from the integration license.
+- **Reanimate**, https://github.com/NiazMorshed2007/reanimate at `3f7a55a2986a84ca2173e86ee9127eefe31d046d`. Source skill and references were reviewed. Its equal-condition capture and motion-spec discipline informed verification of the retained bike study and new controls. No animation-reference recording was supplied, so there is no claimed frame-perfect clone or similarity score. Setup/dependency downloads were not run.
+
+## Asset provenance
+
+Existing shell photographs, source video/poster, LAMINA identity assets and self-hosted fonts are retained. Photography depicts Jack's real part; logo/part-code overlays are identity proposals. Cover GLBs are photo-guided visualizations, unmeasured and not production CAD. The existing generic motorcycle GLB, HDRI and fabric maps retain their earlier recorded licenses/attributions in README.md. The SVG material schematic is newly authored and explicitly not to scale. No generated stock product image replaces the real shell.
+
+## Integration limits
+
+Installing skill definitions is not the same as configuring their optional CLIs, browser packages, MCP endpoints, credits or authentication. Those services are not required to open or operate this rebuilt static site. Skills were acquired at pinned source revisions; source installers were not trusted to rewrite global harness settings.

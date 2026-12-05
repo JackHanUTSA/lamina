@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T04:35:29.667096+00:00",
+  "title": "Design System: LAMINA",
+  "extensions": {
+    "colorMeta": {
+      "carbon": {
+        "role": "neutral",
+        "displayName": "Carbon"
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel"
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised"
+      },
+      "clear": {
+        "role": "neutral",
+        "displayName": "Clearcoat"
+      },
+      "tow": {
+        "role": "neutral",
+        "displayName": "Tow grey"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line"
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Aramid gold"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink"
+      },
+      "light-line": {
+        "role": "neutral",
+        "displayName": "Light Line"
+      },
+      "light-muted": {
+        "role": "neutral",
+        "displayName": "Light Muted"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero heading, with explicit mobile overrides."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subsection headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default reading text."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero description."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Primary and secondary actions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation and field labels."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Qualification and supporting notes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "view-chip-hover",
+        "value": "inset 0 0 0 1px var(--light-line)",
+        "purpose": "View-control hover border only; no ambient elevation scale."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Button state transitions."
+      },
+      {
+        "name": "button-transition",
+        "value": "180ms",
+        "purpose": "Background color, border color and transform."
+      },
+      {
+        "name": "button-active",
+        "value": "translateY(1px)",
+        "purpose": "Pressed feedback."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation:none!important;transition:none!important;scroll-behavior:auto",
+        "purpose": "CSS override; bike.js also fixes study progress to .5."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1700px",
+        "query": "(min-width:1700px)"
+      },
+      {
+        "name": "compact",
+        "value": "1050px",
+        "query": "(max-width:1050px)"
+      },
+      {
+        "name": "mobile",
+        "value": "760px",
+        "query": "(max-width:760px)"
+      }
+    ],
+    "layout": {
+      "measure": "1280px",
+      "gutter": {
+        "default": "40px",
+        "compact": "28px",
+        "mobile": "20px"
+      },
+      "productStageHeight": {
+        "default": "580px",
+        "wide": "640px",
+        "compact": "540px",
+        "mobile": "420px"
+      },
+      "reducedMotionBikeHeight": "520px",
+      "failedBikeState": "280px region; .rig--failed .rig-fallback explicitly uses display:flex and .rig--failed canvas uses display:none, including failures after ready state."
+    },
+    "accessibility": {
+      "focus": "3px solid var(--gold), 5px offset; links and buttons inside .product-stage override outline color to var(--ink).",
+      "lightPanelFocusContrast": {
+        "ratio": "approximately 14.8898:1",
+        "scope": "Ink focus outline against the clearcoat product panel.",
+        "evidence": "Reported by parent independent review; not independently runtime-tested by this documentation refresh."
+      },
+      "briefResultReveal": "After generation, output.focus(); result.scrollIntoView({block:'start',behavior:'instant'}). Focus and immediate scroll expose the result, rather than preventScroll:true.",
+      "skipLink": true,
+      "nativeLabels": true,
+      "statusAnnouncements": [
+        "product-state",
+        "brief-status"
+      ],
+      "noJavaScript": "Navigation, evidence, preview raster and links remain visible; create-brief remains disabled with manual instructions.",
+      "certification": "No runtime verification, complete WCAG conformance, certification or comprehensive contrast audit is claimed by this documentation refresh."
+    },
+    "provenance": {
+      "author": "Hermes Agent (Nous Research), implementation inventory for LAMINA",
+      "license": "No new license grant; existing project and asset notices apply.",
+      "sourceFiles": {
+        "landing.css": "43738840803889886165e84a6623ade96d4b85330bd0bd5d7129eb92d9a654b5",
+        "index.html": "237845392a619960646132124030f671de7f28a64de0f4b0e8a0075e74604c6b",
+        "landing.js": "538fb96b8c37fa112e232a8dec7508d93ddb6f1d50cadcd0b8b4a2a6b2804ba0",
+        "product-preview.js": "d98f109909e36f40c5875b7c27395c19127682208fe2720dd2db1ad14d7b6464",
+        "fitment-brief.mjs": "921c24912d52dce38770d7377c6b7f207642261f0df9894c7cf5653597274b2e",
+        "cover.html": "64f498a45811bde05f1e434b5e583276a4761029394629d740ff5021717131f6",
+        "cover.css": "523a1a2dbbed27e5547d8cc763de20f9ba07f986b609e0e366f2e2746b24ab60",
+        "cover.js": "4be28fd918d000ef3c119ae045c1a0211e86df791939c59e2b69e9a8959f4ba3",
+        "styles.css": "5df4acdef94974db0395d6e70e9fa414004e7fc5b6335a15765bdbf7fb0a47d3",
+        "bike.js": "aa495bdec211cdb5cae9d1f39de069e9d2e0db82c2ab396a3b2d0f24110ace5e",
+        "bike-model.js": "485447cb56405f3165ba4fafd2ffb2d1d11a79880e06ea42ea3a89abd86e667b"
+      },
+      "cssCustomProperties": {
+        "--carbon": "#101214",
+        "--panel": "#191c1e",
+        "--raised": "#25292b",
+        "--clear": "#eceef1",
+        "--tow": "#b6babc",
+        "--muted": "#a3a9ac",
+        "--line": "#373c3f",
+        "--gold": "#c8a94b",
+        "--ink": "#181b1d",
+        "--light-line": "#c5c9cc",
+        "--light-muted": "#555d63",
+        "--font": "Archivo,Arial,sans-serif",
+        "--measure": "1280px",
+        "--gut": "40px",
+        "--ease": "cubic-bezier(.16,1,.3,1)"
+      },
+      "tokenMappings": {
+        "colors": {
+          "carbon": "landing.css :root --carbon",
+          "panel": "landing.css :root --panel",
+          "raised": "landing.css :root --raised",
+          "clear": "landing.css :root --clear",
+          "tow": "landing.css :root --tow",
+          "muted": "landing.css :root --muted",
+          "line": "landing.css :root --line",
+          "gold": "landing.css :root --gold",
+          "ink": "landing.css :root --ink",
+          "light-line": "landing.css :root --light-line",
+          "light-muted": "landing.css :root --light-muted"
+        },
+        "typography": {
+          "display": ".hero h1 + h1,h2,h3 + body",
+          "headline": "h2 + h1,h2,h3 + body",
+          "title": "h3 + h1,h2,h3 + body",
+          "body": "body",
+          "lead": ".hero-description",
+          "button": ".button + body",
+          "label": ".fitment-workspace label + body",
+          "note": ".small-note + body"
+        },
+        "rounded.control": ".button; .view-picker button; input,textarea,select",
+        "spacing": "Observed repeated component and media-query literals; not a CSS-variable scale."
+      },
+      "tonalRamps": "Omitted: source defines no tonal scales; no synthetic tokens added.",
+      "scopeExclusions": [
+        "Legacy cover viewer styles and behavior",
+        "Existing bike renderer implementation",
+        "Unused raster caches and legacy unreferenced decorations"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Implemented primary action, including hover, focus, active and reduced-motion states.",
+      "html": "<button class=\"ds-button-primary\">Create fitment brief</button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:52px;padding:12px 20px;border:1px solid transparent;border-radius:2px;text-decoration:none;font-size:15px;font-weight:550;line-height:1.4;transition:background-color 180ms var(--ease,cubic-bezier(.16,1,.3,1)),border-color 180ms var(--ease,cubic-bezier(.16,1,.3,1)),transform 180ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-button-primary{background:var(--clear,#eceef1);color:var(--ink,#181b1d)}.ds-button-primary:hover{background:var(--gold,#c8a94b)}.ds-button-primary:active{transform:translateY(1px)}.ds-button-primary{font-family:var(--font,Archivo,Arial,sans-serif);}.ds-button-primary:focus-visible{outline:3px solid var(--gold,#c8a94b);outline-offset:5px}.ds-button-primary:disabled{cursor:wait;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none}}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Implemented secondary action, including hover, focus, active and reduced-motion states.",
+      "html": "<button class=\"ds-button-secondary\">Download text</button>",
+      "css": ".ds-button-secondary{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:52px;padding:12px 20px;border:1px solid transparent;border-radius:2px;text-decoration:none;font-size:15px;font-weight:550;line-height:1.4;transition:background-color 180ms var(--ease,cubic-bezier(.16,1,.3,1)),border-color 180ms var(--ease,cubic-bezier(.16,1,.3,1)),transform 180ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-button-secondary{border-color:var(--line,#373c3f);background:transparent;color:var(--clear,#eceef1)}.ds-button-secondary:hover{background:var(--raised,#25292b);border-color:var(--muted,#a3a9ac)}.ds-button-secondary:active{transform:translateY(1px)}.ds-button-secondary{font-family:var(--font,Archivo,Arial,sans-serif);}.ds-button-secondary:focus-visible{outline:3px solid var(--gold,#c8a94b);outline-offset:5px}.ds-button-secondary:disabled{cursor:wait;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none}}"
+    },
+    {
+      "name": "Labeled field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "The actual enclosing-label and dark-field treatment; native validity is not simulated.",
+      "html": "<label class=\"ds-label\">Motorcycle<input class=\"ds-input\" required maxlength=\"100\" placeholder=\"Make and model\"></label>",
+      "css": ".ds-label{display:flex;flex-direction:column;gap:10px;font-size:14px;margin-bottom:24px}.ds-input{width:100%;min-width:0;border:1px solid var(--line,#373c3f);background:var(--panel,#191c1e);color:var(--clear,#eceef1);border-radius:2px;padding:14px;caret-color:var(--gold,#c8a94b)}.ds-label{font-family:var(--font,Archivo,Arial,sans-serif);color:var(--clear,#eceef1)}.ds-input{font-family:var(--font,Archivo,Arial,sans-serif);font-size:16px}.ds-input::placeholder{color:var(--muted,#a3a9ac)}.ds-input:focus-visible{outline:3px solid var(--gold,#c8a94b);outline-offset:5px}"
+    },
+    {
+      "name": "Product view chip",
+      "kind": "chip",
+      "refersTo": "view-chip",
+      "description": "Selected product preset on the light stage, with ink focus outline. Preview is static markup, not a renderer.",
+      "html": "<button class=\"ds-view\" aria-pressed=\"true\">Angle</button>",
+      "css": ".ds-view{padding:6px 14px;border:0;background:transparent;color:var(--light-muted,#555d63);border-radius:2px;font:inherit;font-size:13px}.ds-view[aria-pressed=true]{color:var(--clear,#eceef1);background:var(--ink,#181b1d)}.ds-view:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--light-line,#c5c9cc)}.ds-view{font-family:var(--font,Archivo,Arial,sans-serif);cursor:pointer}.ds-view:focus-visible{outline:3px solid var(--ink,#181b1d);outline-offset:5px}"
+    },
+    {
+      "name": "Desktop section navigation",
+      "kind": "nav",
+      "description": "Desktop links; responsive menu behavior belongs to landing.js, not this static snippet.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example section navigation\"><a href=\"#parts\">The cover</a><a href=\"#construction\">Construction</a></nav>",
+      "css": ".ds-nav{display:flex;gap:28px;font-family:var(--font,Archivo,Arial,sans-serif);}.ds-nav a{font-size:14px;text-decoration:none;color:var(--tow,#b6babc)}.ds-nav a:hover{color:var(--clear,#eceef1)}.ds-nav a:focus-visible{outline:3px solid var(--gold,#c8a94b);outline-offset:5px}"
+    },
+    {
+      "name": "Specification row",
+      "kind": "custom",
+      "description": "Rule-separated definition list, without invented card treatments.",
+      "html": "<dl class=\"ds-spec\"><div><dt>Outer fabric</dt><dd>2×2 carbon twill</dd></div></dl>",
+      "css": ".ds-spec{margin-block:32px}.ds-spec div{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:20px;border-bottom:1px solid var(--line,#373c3f);padding-block:16px;font-size:14px}.ds-spec dt{color:var(--muted,#a3a9ac)}.ds-spec dd{margin:0}.ds-spec{font-family:var(--font,Archivo,Arial,sans-serif);color:var(--clear,#eceef1);line-height:1.65}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Carbon / clearcoat / aramid",
+    "overview": "Carbon-dark surfaces carry clearcoat-white type and quiet tow-grey supporting copy. A light product stage isolates the real cover visualization; aramid gold identifies interaction and reinforcement rather than filling the page. Archivo provides one coherent voice from large, tightly spaced headings to practical field labels.",
+    "keyCharacteristics": [
+      "Carbon, clearcoat, tow and aramid roles retained from the project identity.",
+      "Flat, rule-separated surfaces; nearly square controls.",
+      "Real shell photography and a photo-guided runtime 3D cover.",
+      "Responsive two-column layouts with progressive enhancement."
+    ],
+    "rules": [],
+    "dos": [
+      "Do use the source CSS custom properties for palette and shared layout values.",
+      "Do retain real top and underside photographs and explicit visualization limits.",
+      "Do provide native links, labeled controls, visible focus and non-WebGL alternatives.",
+      "Do keep the separate cover viewer and existing bike source distinct from the rebuilt landing system."
+    ],
+    "donts": [
+      "Don't interpret the schematic, donor bike or unmeasured cover mesh as fitment, structural or manufacturing evidence.",
+      "Don't invent prices, compatibility, stock, certifications, measured dimensions or additional finish options.",
+      "Don't introduce a new image-generation claim, prompt history or license grant for retained assets.",
+      "Don't turn the new landing tokens into an instruction to restyle the preserved cover viewer."
+    ]
+  }
+}

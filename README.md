@@ -10,7 +10,11 @@ a wet lay-up tank cover — photographed as it actually is.
 | path | |
 |---|---|
 | `index.html` | the site (static, no build step) |
-| `styles.css` | all styling, no framework |
+| `landing.css` | rebuilt landing tokens, layout, states and responsive behavior |
+| `landing.js` / `fitment-brief.mjs` | mobile navigation and local-only fitment brief copy/download |
+| `product-preview.js` | interactive hero using the unchanged cover GLB |
+| `styles.css` / `motion.css` | retained earlier landing styles; not loaded by the rebuilt index |
+| `DESIGN.md` / `.impeccable/design.json` | implemented visual-system documentation |
 | `img/` | product photography, 10s film (MP4 + WebM), poster |
 | `fonts/` | self-hosted Archivo — OFL licensed |
 | `brand/BRAND.md` | positioning, palette, type, part-code scheme |
@@ -29,6 +33,14 @@ Lighting and left/right balance are reviewed as QA checks, not added as extra us
 The exterior silhouette and opening are manually traced from `img/tank-top.jpg`; `img/tank-under.jpg` is a qualitative reference for the open shell. It is not an AI scan or photogrammetric reconstruction. Depth, curvature, thickness, hidden details and perspective correction are estimated. Coordinate scale is normalized and **not measured**. Do not use this mesh for manufacturing, fitment or structural analysis. The source image already contains edited lighting and a brand overlay; photo mode retains those pixels and baked reflections. Studio mode is illustrative, not a measured material reconstruction.
 
 Outputs: `model/tank-cover-smooth.glb` (clean carbon finish), `model/tank-cover-photo.glb` (compatible alias of the same updated model), `model/tank-cover-photo.obj`, `model/tank-cover-validation.json`. GLB embeds clean carbon with the existing LAMINA lockup composited once at its original photo-guided UV placement. The marked source photograph, lighting patches and unverified part code are not reintroduced. Build checks include finite coordinates, nondegenerate triangles, two-face edge incidence and consistent winding. `vendor/OrbitControls.js` and `vendor/RGBELoader.js` are Three.js r169, MIT.
+
+## Rebuilt landing and verification
+
+The hero uses the existing cover GLB, with Angle/Top/Under presets and a link to the unchanged full viewer. The landing removes unsupported production/fitment claims and the old placeholder CTA. Fitment preparation is local only: it creates text for copy/download and never submits a request or order. JavaScript-disabled pages retain navigation, product imagery and downloads; brief submission is disabled. Reduced motion removes smooth scrolling and the tall bike scroll track.
+
+Run `python -m unittest discover -s tests -v`, `node --test tests/fitment-brief.test.mjs`, `node --check landing.js` and `node --check product-preview.js`. Browser QA covers desktop/mobile bounds, hero presets, navigation, clipboard/text download, literal-text handling, reduced motion, no-script fallback, all five bike stages and injected model-load failure recovery.
+
+The six screenshot resources yielded sixteen installed native skill definitions in the default Hermes profile. Their optional CLIs, authenticated MCP services and generation credits are not configured by that installation. See `DESIGN-SOURCES.md`, retained license texts, and `tools/design-skills-manifest.json` for provenance and integration limits.
 
 ## Deploy
 

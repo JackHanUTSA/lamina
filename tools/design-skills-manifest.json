@@ -1,0 +1,155 @@
+{
+  "resource_count": 6,
+  "installed_native_skill_count": 16,
+  "profile": "default",
+  "third_party_installers_or_hooks_executed": false,
+  "skills": [
+    {
+      "name": "unslop",
+      "source": "https://github.com/heydamir/unslop",
+      "commit": "8091f22aaf303843caf45528541f746b4767e3de",
+      "source_sha256": "722481fe9782dcfb28f66620a208a105c53c22560d6fc609cdde5dee3f43962d",
+      "installed_definition_sha256": "36a37a235a27181cf3a02e091755a1cd6c7bd226d7800f169ba013b71c401a0b",
+      "license": "CC-BY-4.0",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "hairline-create",
+      "source": "https://github.com/lucasmarkes/hairline",
+      "commit": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+      "source_sha256": "8675ceec106ec227aec00cd6a4ec883333e1acc16da5cc96e8e10a3c758ea841",
+      "installed_definition_sha256": "be4efde6543c1ef39f7d4dcb7c50f3c1726d99b204629e5c4526008c08452bc8",
+      "license": "MIT",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "hairline-adopt",
+      "source": "https://github.com/lucasmarkes/hairline",
+      "commit": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+      "source_sha256": "0b53d688ce047d5bcca29fe4d2ae3d834ed4b9ff5100c02de72e7e4913404f42",
+      "installed_definition_sha256": "c245740d61afafc15fbe217ed38e85a5ec16ce03aae973f8fb588118f71de21b",
+      "license": "MIT",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "hallmark",
+      "source": "https://github.com/Nutlope/hallmark",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "source_sha256": "25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3",
+      "installed_definition_sha256": "b503580bbbe3b7b14d1812380d042c82d33dacefc5b6b6e93d2532d926c67858",
+      "license": "MIT",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "astryx",
+      "source": "https://github.com/meta/astryx",
+      "commit": "0388b6c76b534e041f02122e936d6deedf3d9a46",
+      "source_sha256": "5376cf9d0db6ef35f058348d2fa2fd30305be9e42c4585ba61de1f668fe61818",
+      "installed_definition_sha256": "f523d42a7cf0922b7186a15e3775db42580bf85d92daaf363cdc863dc7f01dad",
+      "license": "MIT",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "21st-ui",
+      "source": "https://github.com/21st-dev/magic-mcp",
+      "commit": "6b5299e8a83ceffa73d4fc4e148905bb3eeeeb55",
+      "source_sha256": "851d43ba67c18ce6552e5a0462b892d3a2196cce5d1569059fc6f72fe0e78831",
+      "installed_definition_sha256": "33f8ccc7fd84f56812d841a0cd06855cfca1f9fc2af14ec9c589e874f45108f7",
+      "license": "ISC",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "21st-cli-use",
+      "source": "https://21st.dev/skills/21st-cli-use.md",
+      "commit": null,
+      "source_sha256": "dc9f00d0b122e60020d63bfa911376b4e6a946f32f48c8b62d6f0fb498516cf8",
+      "installed_definition_sha256": "3f03e275cee7d8996ccba71f20501d2759dc3fa1c8278bfe5e9e755829f2ee15",
+      "license": "MIT",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "21st-ai",
+      "source": "https://21st.dev/skills/21st-ai.md",
+      "commit": null,
+      "source_sha256": "bcdeba051c95792f66f8c22a9e94e8b09be93e87be0604be1f619a5a2527652b",
+      "installed_definition_sha256": "391c8cc87cf5707052da2f07d956e971cdecda504e17c39313885a89868e6d55",
+      "license": "MIT",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "21st-registry",
+      "source": "https://21st.dev/skills/21st-registry.md",
+      "commit": null,
+      "source_sha256": "b1dd7ca00383b73d89bfa6b26e8bcd9724c8f03c83b2c66abd70bdae18a09b74",
+      "installed_definition_sha256": "17e55728eefd03ce6a27e448dc269462c7bf4bd4157ee40878c971e1bf10eebf",
+      "license": "MIT",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "21st-design-sync",
+      "source": "https://21st.dev/skills/21st-design-sync.md",
+      "commit": null,
+      "source_sha256": "65cc94c842e066f69d8914af3dd94923545418b28e1fb23059473bff52bd0fe4",
+      "installed_definition_sha256": "e2a106a501b2a12004f06b0dc6ee62a4c82b5d5cf974d3e20cae07eafb0dbec9",
+      "license": "MIT",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "21st-ui-reference",
+      "source": "https://21st.dev/skills/21st-ui-reference.md",
+      "commit": null,
+      "source_sha256": "41a801daef631a1c7a6db33b9e05c29754d5d96d7bc8a492a8503fb4ad2674df",
+      "installed_definition_sha256": "1d5302663480f275634f2661f3d87b28dfba023c268a9b73c3c5cad7f4f2065f",
+      "license": "MIT",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "21st-ui-build",
+      "source": "https://21st.dev/skills/21st-ui-build.md",
+      "commit": null,
+      "source_sha256": "033073fd076f9059d59303bb8b028dbb427be02bbf421852645af6736cd5318e",
+      "installed_definition_sha256": "07fdd3c2b7b88d2f8df84f9771a48bc8e074abe71c9b33b3957d9ad1bff4ebea",
+      "license": "MIT",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "21st-ui-explore",
+      "source": "https://21st.dev/skills/21st-ui-explore.md",
+      "commit": null,
+      "source_sha256": "c89969fbbe89695b4040c3ab622a1faec52c1cf047ad39c58065ed84aea48545",
+      "installed_definition_sha256": "b1becd71e6ccb2e50096e8a90fa735c185c78f268048f5c3346d967955d2d837",
+      "license": "MIT",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "21st-ui-review",
+      "source": "https://21st.dev/skills/21st-ui-review.md",
+      "commit": null,
+      "source_sha256": "387e9164cc4c2f5aab8fce1fe60f1a69e09d3be138de51061cdf04da694807eb",
+      "installed_definition_sha256": "5037d4c7ee0c61fe0cbb23ef93732cfe91d383f1f0cb1d6e2f7f4df5ed498eef",
+      "license": "MIT",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "21st-video",
+      "source": "https://21st.dev/skills/21st-video.md",
+      "commit": null,
+      "source_sha256": "2a7ed29ca6cd9250d8d5b249008ec0904b2dab80b2f9bfeffa984618a811bd34",
+      "installed_definition_sha256": "7bbeeae14988e4b46d5d449d2e44d555f153548287a33883fc94aa3bb800f711",
+      "license": "MIT",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    },
+    {
+      "name": "reanimate",
+      "source": "https://github.com/NiazMorshed2007/reanimate",
+      "commit": "3f7a55a2986a84ca2173e86ee9127eefe31d046d",
+      "source_sha256": "dec8499d220918750de9d5ca14162f7fe5bf96edda84dbf851355545e1adedc8",
+      "installed_definition_sha256": "df500ecf1a470d845b1e85a1d582a99a9c3e9e3705a93169241c606b41d924cb",
+      "license": "MIT",
+      "integration": "Native definition installed; optional external CLIs/MCP/auth not activated"
+    }
+  ],
+  "generated_guidance_not_fabricated": [
+    "astryx-project"
+  ]
+}
